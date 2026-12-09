@@ -11,7 +11,7 @@ const files = hasIconSet ? readdirSync(ICON_DIR).filter((f) => f.endsWith(".svg"
 describe.skipIf(!hasIconSet)("icon data", () => {
     it("has data for every SVG in the icon set and nothing else", () => {
         expect(Object.keys(ICON_DATA).sort()).toEqual([...files].sort());
-        expect(files).toHaveLength(108);
+        expect(files).toHaveLength(109);
     });
 
     it("keeps the ellipse of the storage resource icon", () => {

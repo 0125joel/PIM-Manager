@@ -4,7 +4,6 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import type { GroupMembershipState } from "@/hooks/useGroupMembership";
 import { notFound, useSearchParams } from "next/navigation";
 import { FIXTURES_ENABLED } from "@/config/fixtures";
-import { useTheme } from "@/components/ThemeProvider";
 import { ShellFrame, type ShellMenu } from "@/components/shell/ShellFrame";
 import { HelpPanel, type HelpView } from "@/components/shell/HelpPanel";
 import { RefreshButtonView } from "@/components/ui/RefreshButton";
@@ -49,13 +48,12 @@ function useFixtureMembership(groupId: string | undefined): GroupMembershipState
 const CHANGE_ACCESS = buildFixtureAccess("pra", { groups: buildReportGroups().map((g) => ({ id: g.group.id, displayName: g.group.displayName, isAssignableToRole: g.group.isAssignableToRole ?? null, isUnderPim: g.isManaged !== false })), ownedGroup: { id: "g-helpdesk1", displayName: "Helpdesk Tier 1" } });
 
 function ReportFixture() {
-    const { theme, setTheme } = useTheme();
     const params = useSearchParams();
     const state = params.get("state") ?? "default";
     // `?menu=top` opens the account menu of the top bar, `?menu=bottom` the account sheet of the bottom navigation
     const [openMenu, setOpenMenu] = useState<ShellMenu>(() => {
         const menu = params.get("menu");
-        return menu === "top" || menu === "bottom" ? menu : null;
+        return menu === "top" || menu === "bottom" || menu === "quick-top" || menu === "quick-bottom" ? menu : null;
     });
     // `?help=whatsNew` opens the help panel on What's new, `?help=help` on the help of the Report
     const [helpView, setHelpView] = useState<HelpView | null>(() => {
@@ -117,8 +115,6 @@ function ReportFixture() {
                 user: { displayName: "Alex Wilber", userPrincipalName: "alexw@contoso.com", initials: "AW" },
                 tenantName: "Contoso",
                 tenantId: "3f2a91c4-7d1e-4b6a-9e0f-5c8d2a1b7e63",
-                theme,
-                onThemeChange: setTheme,
                 updateInfo: null,
                 appVersion: "v3.2.0",
                 hasUnseenWhatsNew: false,

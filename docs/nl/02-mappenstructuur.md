@@ -83,7 +83,7 @@ Herbruikbare bouwstenen die op meerdere pagina's worden gebruikt.
 | `LoadingStatus.tsx`, `SyncStatus.tsx`, `GlobalProgressBar.tsx` | Laden op de achtergrond: de statuszin naast Refresh, "synced ... ago" en één voortgangslijn over de workloads |
 | `DataWarningBanner.tsx` | Waarschuwing met een nieuwe poging als de policies van een paar rollen niet te lezen waren |
 | `OnboardingTour.tsx`, `OnboardingWrapper.tsx`, `TourChoiceDialog.tsx`, `DemoTourDialog.tsx` | De tours: de dialoog zelf, wanneer een tour start, de keuze van de tour en de vraag in de demo |
-| `ErrorBoundary.tsx`, `ThemeProvider.tsx` | Terugvalscherm bij een renderfout, en het donkere of lichte thema |
+| `ErrorBoundary.tsx` | Terugvalscherm bij een renderfout |
 
 Componenten die bij één pagina horen staan naast die pagina, in `app/<pagina>/components/` (bijvoorbeeld de modi van Configureren in `app/configure/components/`).
 
@@ -200,6 +200,7 @@ Globale state management met React Context API.
 | `DemoModeContext.tsx` | **Demo**: Vertelt componenten dat ze in de live demo draaien, zodat acties die naar een tenant schrijven uit staan |
 | `ViewModeContext.tsx` | **UI Voorkeuren**: Beheert Basic/Advanced view mode toggle met localStorage persistentie |
 | `ToastContext.tsx` | **Notificaties**: Toast notificatiesysteem (succes/fout/info, automatisch sluiten na 3s) |
+| `ThemeContext.tsx` | **Thema**: Licht, donker of systeemthema, opgeslagen in localStorage |
 
 **Belangrijke Context Relaties:**
 - `UnifiedPimContext` orkestreert meerdere workloads

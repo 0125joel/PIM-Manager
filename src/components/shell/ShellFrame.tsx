@@ -5,7 +5,8 @@ import { CompactHeader } from "./CompactHeader";
 import { BottomNav } from "./BottomNav";
 import { environmentFromPath } from "@/utils/shellNavigation";
 
-export type ShellMenu = "top" | "bottom" | null;
+/** The one open menu of the shell: the account menu or the quick settings, per bar. Opening one closes the other. */
+export type ShellMenu = "top" | "bottom" | "quick-top" | "quick-bottom" | null;
 
 export interface ShellFrameProps {
     currentPath: string;
@@ -36,7 +37,14 @@ export function ShellFrame({ currentPath, account, isRefreshing, onRefresh, open
                 Skip to main content
             </a>
             {banner}
-            <TopBar currentPath={currentPath} account={account} isMenuOpen={openMenu === "top"} onMenuOpenChange={(isOpen) => onOpenMenuChange(isOpen ? "top" : null)} />
+            <TopBar
+                currentPath={currentPath}
+                account={account}
+                isMenuOpen={openMenu === "top"}
+                onMenuOpenChange={(isOpen) => onOpenMenuChange(isOpen ? "top" : null)}
+                isQuickSettingsOpen={openMenu === "quick-top"}
+                onQuickSettingsOpenChange={(isOpen) => onOpenMenuChange(isOpen ? "quick-top" : null)}
+            />
             <CompactHeader tenantName={account.tenantName} environment={environmentFromPath(currentPath)} isRefreshing={isRefreshing} onRefresh={onRefresh} />
             <div className="flex">
                 <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8 max-sm:pb-[calc(72px+env(safe-area-inset-bottom)+1rem)]">
@@ -44,7 +52,14 @@ export function ShellFrame({ currentPath, account, isRefreshing, onRefresh, open
                 </main>
                 {dock}
             </div>
-            <BottomNav currentPath={currentPath} account={account} isMenuOpen={openMenu === "bottom"} onMenuOpenChange={(isOpen) => onOpenMenuChange(isOpen ? "bottom" : null)} />
+            <BottomNav
+                currentPath={currentPath}
+                account={account}
+                isMenuOpen={openMenu === "bottom"}
+                onMenuOpenChange={(isOpen) => onOpenMenuChange(isOpen ? "bottom" : null)}
+                isQuickSettingsOpen={openMenu === "quick-bottom"}
+                onQuickSettingsOpenChange={(isOpen) => onOpenMenuChange(isOpen ? "quick-bottom" : null)}
+            />
         </div>
     );
 }

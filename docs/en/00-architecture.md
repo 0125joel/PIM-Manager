@@ -887,8 +887,7 @@ src/
 │   ├── ErrorBoundary.tsx         # Error catching + fallback UI
 │   ├── GlobalProgressBar.tsx     # Combined loading progress
 │   ├── LoadingStatus.tsx         # Inline loading indicators
-│   ├── WorkloadChips.tsx         # Workload toggle chips
-│   └── ThemeProvider.tsx         # Dark/light mode
+│   └── WorkloadChips.tsx         # Workload toggle chips
 │
 ├── workloads/                    # WorkloadEngine, session cache, Directory Roles and PIM for Groups adapters
 │
@@ -906,6 +905,7 @@ src/
 │   ├── ConfigureBasketContext.tsx # The Configure basket
 │   ├── DemoModeContext.tsx       # Live demo flag
 │   ├── ViewModeContext.tsx       # View mode state
+│   ├── ThemeContext.tsx          # Dark/light mode
 │   └── ToastContext.tsx          # Toast notification system
 │
 ├── hooks/

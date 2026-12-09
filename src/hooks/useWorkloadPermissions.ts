@@ -69,6 +69,9 @@ export function useWorkloadPermissions() {
         // A decisive write probe keeps the stored flag in step (the other pages read the flag)
         if (directoryWrite === "granted") setWriteConsentGranted("directoryRoles", true);
         if (pimGroupsWrite === "granted") setWriteConsentGranted("pimGroups", true);
+        // A decisive "not granted" clears an earlier grant (revoked consent, or a flag another account left in this browser)
+        if (directoryWrite === "notGranted") setWriteConsentGranted("directoryRoles", false);
+        if (pimGroupsWrite === "notGranted") setWriteConsentGranted("pimGroups", false);
         if (alertsRead === "granted") setFeatureEnabled("securityAlerts", true);
         setProbes({ directoryWrite, pimGroupsRead, pimGroupsWrite, alertsRead, conditionalAccessRead, auditRead, logAnalyticsRead });
     }, [probe]);

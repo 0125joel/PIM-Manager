@@ -3,7 +3,6 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { notFound, useRouter, useSearchParams } from "next/navigation";
 import { FIXTURES_ENABLED } from "@/config/fixtures";
-import { useTheme } from "@/components/ThemeProvider";
 import { ShellFrame, type ShellMenu } from "@/components/shell/ShellFrame";
 import { RefreshButtonView } from "@/components/ui/RefreshButton";
 import { ConfigureBasketProvider, useConfigureBasket, useConfigureBasketActions } from "@/contexts/ConfigureBasketContext";
@@ -385,7 +384,6 @@ function ConfigureFixtureBody() {
 }
 
 function ConfigureFixture() {
-    const { theme, setTheme } = useTheme();
     const params = useSearchParams();
     const [openMenu, setOpenMenu] = useState<ShellMenu>(null);
     const seed = useMemo(() => (params.get("basket") === "review" ? buildReviewBasket() : buildFixtureBasket(Number(params.get("basket") ?? 0))), [params]);
@@ -396,8 +394,6 @@ function ConfigureFixture() {
                 user: { displayName: "Alex Wilber", userPrincipalName: "alexw@contoso.com", initials: "AW" },
                 tenantName: "Contoso",
                 tenantId: CONFIGURE_TENANT_ID,
-                theme,
-                onThemeChange: setTheme,
                 updateInfo: null,
                 appVersion: "v3.2.0",
                 hasUnseenWhatsNew: false,

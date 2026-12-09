@@ -6,20 +6,26 @@ import { Icon } from "@/components/icons/Icon";
 import { environmentFromPath, homePathFor, isNavActive, isNavItemActive, navItemsFor } from "@/utils/shellNavigation";
 import { AccountMenu, type AccountMenuContent } from "./AccountMenu";
 import { EnvironmentSwitcher } from "./EnvironmentSwitcher";
+import { QuickSettings } from "./QuickSettings";
 
 interface TopBarProps {
     currentPath: string;
     account: AccountMenuContent;
     isMenuOpen: boolean;
     onMenuOpenChange: (isOpen: boolean) => void;
+    isQuickSettingsOpen: boolean;
+    onQuickSettingsOpenChange: (isOpen: boolean) => void;
 }
 
 const BAR_BUTTON = "inline-flex h-8 w-8 items-center justify-center rounded text-body transition-colors duration-150 hover:bg-page hover:text-ink";
 
 /** Top bar from 640 up (spec 3.1): wordmark, the environment switcher (Configure spec 17), navigation, actions; tighter below 768 so 640 fits. */
-export function TopBar({ currentPath, account, isMenuOpen, onMenuOpenChange }: TopBarProps) {
+export function TopBar({ currentPath, account, isMenuOpen, onMenuOpenChange, isQuickSettingsOpen, onQuickSettingsOpenChange }: TopBarProps) {
     const { user, tenantName } = account;
     const accountRef = useRef<HTMLButtonElement>(null);
+    const quickSettingsRef = useRef<HTMLButtonElement>(null);
+    // The opener of the fly-out: the sliders button, or the account button when Quick settings is chosen in its menu
+    const quickAnchorRef = useRef<HTMLElement | null>(null);
     const environment = environmentFromPath(currentPath);
 
     return (
@@ -49,10 +55,28 @@ export function TopBar({ currentPath, account, isMenuOpen, onMenuOpenChange }: T
                 })}
             </nav>
 
-            <div className="ml-auto flex items-center gap-1">
+            <div className="relative ml-auto flex items-center gap-1" data-visual-section="top-bar-actions">
                 <button type="button" onClick={account.onOpenHelp} data-tour="sidebar-help" aria-label="Help" className={BAR_BUTTON}>
                     <Icon name="help" size={20} />
                 </button>
+                {/* From 1024 up; below that the bar is too tight, so the account menu carries Quick settings */}
+                <div className="hidden lg:block">
+                    <button
+                        ref={quickSettingsRef}
+                        type="button"
+                        data-tour="quick-settings"
+                        aria-label="Quick settings"
+                        aria-haspopup="menu"
+                        aria-expanded={isQuickSettingsOpen}
+                        onClick={() => {
+                            quickAnchorRef.current = quickSettingsRef.current;
+                            onQuickSettingsOpenChange(!isQuickSettingsOpen);
+                        }}
+                        className={BAR_BUTTON}
+                    >
+                        <Icon name="sliders" size={20} />
+                    </button>
+                </div>
                 <Link href="/settings" data-tour="settings-link" aria-label="Settings" aria-current={isNavActive(currentPath, "/settings") ? "page" : undefined} className={`${BAR_BUTTON} ${isNavActive(currentPath, "/settings") ? "bg-page text-ink" : ""}`}>
                     <Icon name="settings" size={20} />
                 </Link>
@@ -71,8 +95,20 @@ export function TopBar({ currentPath, account, isMenuOpen, onMenuOpenChange }: T
                         {tenantName && <span className="hidden max-w-[160px] truncate font-medium lg:inline">{tenantName}</span>}
                         <Icon name="chevron-down" size={16} className="text-body" />
                     </button>
-                    <AccountMenu {...account} currentPath={currentPath} isOpen={isMenuOpen} onClose={() => onMenuOpenChange(false)} anchorRef={accountRef} />
+                    <AccountMenu
+                        {...account}
+                        currentPath={currentPath}
+                        isOpen={isMenuOpen}
+                        onClose={() => onMenuOpenChange(false)}
+                        anchorRef={accountRef}
+                        onOpenQuickSettings={() => {
+                            quickAnchorRef.current = accountRef.current;
+                            onQuickSettingsOpenChange(true);
+                        }}
+                    />
                 </div>
+                {/* One fly-out for both openers, right-aligned under the actions like the account menu */}
+                <QuickSettings isOpen={isQuickSettingsOpen} onClose={() => onQuickSettingsOpenChange(false)} anchorRef={quickAnchorRef} />
             </div>
         </header>
     );

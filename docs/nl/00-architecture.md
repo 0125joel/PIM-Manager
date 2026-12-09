@@ -893,8 +893,7 @@ src/
 │   ├── ErrorBoundary.tsx         # Error catching + fallback UI
 │   ├── GlobalProgressBar.tsx     # Gecombineerde laadvoortgang
 │   ├── LoadingStatus.tsx         # Inline laadindicatoren
-│   ├── WorkloadChips.tsx         # Workload toggle chips
-│   └── ThemeProvider.tsx         # Donker/licht modus
+│   └── WorkloadChips.tsx         # Workload toggle chips
 │
 ├── workloads/                    # WorkloadEngine, sessiecache, adapters voor Directory Roles en PIM for Groups
 │
@@ -912,6 +911,7 @@ src/
 │   ├── ConfigureBasketContext.tsx # Het mandje van Configureren
 │   ├── DemoModeContext.tsx       # Vlag van de live demo
 │   ├── ViewModeContext.tsx       # Weergavemodus state
+│   ├── ThemeContext.tsx          # Donker/licht modus
 │   └── ToastContext.tsx          # Toast-notificatiesysteem
 │
 ├── hooks/

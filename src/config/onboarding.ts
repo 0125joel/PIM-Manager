@@ -151,7 +151,7 @@ export const TOURS: readonly TourDefinition[] = [
                 description: "Who you are signed in as, and in which tenant.",
                 icon: "user",
                 guides: [
-                    { text: "Copy the tenant ID, change the theme or sign out" },
+                    { text: "Copy the tenant ID or sign out" },
                     { text: "*What's new* and the documentation are here too" },
                 ],
                 tooltipPosition: "bottom",

@@ -82,7 +82,7 @@ Rij van gekleurde chips die actieve workloads tonen met tandwiel knop om Instell
 
 ### Instellingenpagina
 
-Workloadrechten, weergave, noodtoegangsaccounts en geavanceerde opties staan op de pagina `/settings` (het tandwiel naast de chips, of het accountmenu). Toestemming vraag je per workload aan vanuit de rechtentabel. Voorkeuren worden opgeslagen in localStorage (`pim_feature_enabled_`, `pim_write_consent_`).
+Workloadrechten, weergave, noodtoegangsaccounts en geavanceerde opties staan op de pagina `/settings` (het tandwiel naast de chips, of het accountmenu); de weergavekeuzes staan ook in Quick settings. Toestemming vraag je per workload aan vanuit de rechtentabel. Voorkeuren worden opgeslagen in localStorage (`pim_feature_enabled_`, `pim_write_consent_`).
 
 ---
 

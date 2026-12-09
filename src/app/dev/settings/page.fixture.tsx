@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import { notFound, useSearchParams } from "next/navigation";
 import { FIXTURES_ENABLED } from "@/config/fixtures";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/contexts/ThemeContext";
 import { ShellFrame, type ShellMenu } from "@/components/shell/ShellFrame";
 import { SettingsView } from "@/app/settings/components/SettingsView";
 import type { SettingsViewProps, WorkspaceListItem, WorkspaceProps, WorkspaceStatusItem, WorkspaceStep } from "@/app/settings/components/settingsTypes";
@@ -136,8 +136,6 @@ function SettingsFixture() {
                 user: { displayName: "Alex Wilber", userPrincipalName: "alexw@contoso.com", initials: "AW" },
                 tenantName: "Contoso",
                 tenantId: "3f2a91c4-7d1e-4b6a-9e0f-5c8d2a1b7e63",
-                theme,
-                onThemeChange: setTheme,
                 updateInfo: null,
                 appVersion: "v3.2.0",
                 hasUnseenWhatsNew: false,

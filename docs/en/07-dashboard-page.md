@@ -82,7 +82,7 @@ Row of colored chips showing active workloads with gear button to open Settings.
 
 ### Settings page
 
-Workload permissions, display, emergency access accounts and advanced options live on the `/settings` page (gear icon next to the chips, or the account menu). Consent is requested per workload from the permissions table. Preferences are stored in localStorage (`pim_feature_enabled_`, `pim_write_consent_`).
+Workload permissions, display, emergency access accounts and advanced options live on the `/settings` page (gear icon next to the chips, or the account menu); display choices are also in Quick settings. Consent is requested per workload from the permissions table. Preferences are stored in localStorage (`pim_feature_enabled_`, `pim_write_consent_`).
 
 ---
 

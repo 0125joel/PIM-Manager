@@ -5,12 +5,15 @@ import Link from "next/link";
 import { Icon } from "@/components/icons/Icon";
 import { environmentFromPath, isNavItemActive, navItemsFor } from "@/utils/shellNavigation";
 import { AccountMenu, type AccountMenuContent } from "./AccountMenu";
+import { QuickSettings } from "./QuickSettings";
 
 interface BottomNavProps {
     currentPath: string;
     account: AccountMenuContent;
     isMenuOpen: boolean;
     onMenuOpenChange: (isOpen: boolean) => void;
+    isQuickSettingsOpen: boolean;
+    onQuickSettingsOpenChange: (isOpen: boolean) => void;
 }
 
 const ITEM = "flex min-h-11 flex-col items-center justify-center gap-0.5 text-[11px] leading-[14px]";
@@ -19,7 +22,7 @@ const ITEM = "flex min-h-11 flex-col items-center justify-center gap-0.5 text-[1
  * Bottom navigation below 640 (spec 3.2), 72 high plus the safe area. It is the last element of the page so that
  * the account sheet and its scrim, which live inside its stacking context, cover the compact header.
  */
-export function BottomNav({ currentPath, account, isMenuOpen, onMenuOpenChange }: BottomNavProps) {
+export function BottomNav({ currentPath, account, isMenuOpen, onMenuOpenChange, isQuickSettingsOpen, onQuickSettingsOpenChange }: BottomNavProps) {
     const { user } = account;
     const accountRef = useRef<HTMLButtonElement>(null);
     const items = navItemsFor(environmentFromPath(currentPath));
@@ -55,7 +58,16 @@ export function BottomNav({ currentPath, account, isMenuOpen, onMenuOpenChange }
                         <span className="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full bg-band text-[10px] font-semibold text-accent">{user.initials}</span>
                         Account
                     </button>
-                    <AccountMenu {...account} currentPath={currentPath} isOpen={isMenuOpen} onClose={() => onMenuOpenChange(false)} anchorRef={accountRef} />
+                    <AccountMenu
+                        {...account}
+                        currentPath={currentPath}
+                        isOpen={isMenuOpen}
+                        onClose={() => onMenuOpenChange(false)}
+                        anchorRef={accountRef}
+                        onOpenQuickSettings={() => onQuickSettingsOpenChange(true)}
+                    />
+                    {/* The sheet opens from the account menu's Quick settings item; focus returns to the account button */}
+                    <QuickSettings isOpen={isQuickSettingsOpen} onClose={() => onQuickSettingsOpenChange(false)} anchorRef={accountRef} />
                 </div>
             </nav>
         </div>

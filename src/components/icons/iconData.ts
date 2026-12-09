@@ -449,6 +449,12 @@ export const ICON_DATA = {
     ["path", {"d": "M8 3.5H4.5v13H8"}],
     ["path", {"d": "M12.5 6.5 16 10l-3.5 3.5M16 10H8.5", "style": {"stroke": "var(--pim-icon-accent, #0a6fa8)"}}],
   ],
+  sliders: [
+    ["path", {"d": "M3.5 5.5h1.9M8.6 5.5h7.9M3.5 10h7.9M14.6 10h1.9M3.5 14.5h3.9M10.6 14.5h5.9"}],
+    ["circle", {"cx": "7", "cy": "5.5", "r": "1.6"}],
+    ["circle", {"cx": "9", "cy": "14.5", "r": "1.6"}],
+    ["circle", {"cx": "13", "cy": "10", "r": "2.35", "stroke": "none", "style": {"fill": "var(--pim-icon-accent, #0a6fa8)"}}],
+  ],
   spinner: [
     ["path", {"d": "M10 3a7 7 0 1 1-7 7", "opacity": "1"}],
   ],

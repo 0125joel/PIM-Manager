@@ -16,6 +16,15 @@ export interface WhatsNewRelease {
 /** What the "What's new" view of the help panel shows, newest release first. Edit with the changelog. */
 export const WHATS_NEW_RELEASES: WhatsNewRelease[] = [
     {
+        version: "3.2.1",
+        date: "2026-12-09",
+        title: "Quick settings",
+        entries: [
+            { title: "Quick settings", text: "The sliders icon in the top bar opens Theme, Dashboard opens in, Details, Azure Report opens in and Tours in one menu. On smaller screens, Quick settings is in the account menu. The theme moved there from the account menu." },
+            { title: "Configure sees your write grant", text: "When you grant write access in Settings, Configure picks it up straight away." },
+        ],
+    },
+    {
         version: "3.2.0",
         date: "2026-11-27",
         title: "Audit for Entra and Azure",

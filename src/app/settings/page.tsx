@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import bundledCatalog from "@/config/accessModel/eam-catalog.json";
 import { SettingsView } from "./components/SettingsView";
 import type { StatusLine } from "./components/settingsTypes";
-import { useTheme } from "@/components/ThemeProvider";
+import { useDisplayPreferences } from "@/hooks/useDisplayPreferences";
 import { useUnifiedActions } from "@/contexts/UnifiedPimContext";
 import { useRolesActions } from "@/hooks/usePimData";
 import { clearCustomExtensionsCache } from "@/hooks/useCustomExtensions";
@@ -16,10 +16,6 @@ import { useAuditWorkspaces } from "@/hooks/useAuditWorkspaces";
 import type { FoundUser } from "@/hooks/useUserSearch";
 import { clearPimSessionCaches } from "@/utils/cacheUtils";
 import { parseEmergencyAccountsImport, serializeEmergencyAccounts, type EmergencyAccount } from "@/utils/emergencyAccounts";
-import { readViewMode, writeViewMode, type ViewModePreference } from "@/utils/viewModePreference";
-import { readAzureReportView, writeAzureReportView, type AzureReportViewPreference } from "@/utils/azureReportViewPreference";
-import { readDetailsPreference, writeDetailsPreference, type DetailsPreference } from "@/utils/detailsPreference";
-import { readTourSetting, writeTourSetting, type TourSetting } from "@/utils/tourProgress";
 import { parseAccessModelCatalog } from "@/utils/accessModelCatalog";
 import { labelName } from "@/utils/accessModelView";
 import { matchContext, readContextChoices, writeContextChoice } from "@/utils/authContextSlug";
@@ -46,7 +42,7 @@ function safeLocalStorage(): Storage | null {
 }
 
 export default function SettingsPage() {
-    const { theme, setTheme } = useTheme();
+    const { theme, setTheme, viewMode, setViewMode, azureReportView, setAzureReportView, details, setDetails, tours, setTours } = useDisplayPreferences();
     const permissions = useWorkloadPermissions();
     const emergency = useEmergencyAccounts();
     const tenantName = useTenantName(emergency.tenantId || undefined);
@@ -77,10 +73,6 @@ export default function SettingsPage() {
     const { clearData } = useRolesActions();
     const { refreshAllWorkloads } = useUnifiedActions();
 
-    const [viewMode, setViewMode] = useState<ViewModePreference>(() => (typeof window === "undefined" ? "basic" : (readViewMode() ?? "basic")));
-    const [azureReportView, setAzureReportView] = useState<AzureReportViewPreference>(() => (typeof window === "undefined" ? "roles" : readAzureReportView()));
-    const [details, setDetails] = useState<DetailsPreference>(() => (typeof window === "undefined" ? "fewer" : readDetailsPreference()));
-    const [tours, setTours] = useState<TourSetting>(() => (typeof window === "undefined" ? "on" : readTourSetting()));
     const [logLevel, setLogLevel] = useState<string>(() => (typeof window === "undefined" ? DEFAULT_LOG_LEVEL : readLogLevel()));
     const [emergencyStatus, setEmergencyStatus] = useState<StatusLine | null>(null);
     const [isClearing, setIsClearing] = useState(false);
@@ -143,25 +135,6 @@ export default function SettingsPage() {
         }
     }, []);
 
-    const handleViewModeChange = useCallback((mode: ViewModePreference) => {
-        setViewMode(mode);
-        writeViewMode(mode);
-    }, []);
-
-    const handleAzureReportViewChange = useCallback((view: AzureReportViewPreference) => {
-        setAzureReportView(view);
-        writeAzureReportView(view);
-    }, []);
-
-    const handleDetailsChange = useCallback((value: DetailsPreference) => {
-        setDetails(value);
-        writeDetailsPreference(value);
-    }, []);
-    const handleToursChange = useCallback((value: TourSetting) => {
-        setTours(value);
-        writeTourSetting(value);
-    }, []);
-
     const handleClearCache = useCallback(async () => {
         setIsClearing(true);
         setClearStatus(null);
@@ -182,7 +155,7 @@ export default function SettingsPage() {
         <SettingsView
             permissions={{ rows: permissions.rows, busyRow: permissions.busyRow, message: permissions.message, onAction: permissions.act, onDismissMessage: permissions.dismissMessage }}
             workspace={workspace}
-            display={{ theme, onThemeChange: setTheme, viewMode, onViewModeChange: handleViewModeChange, azureReportView, onAzureReportViewChange: handleAzureReportViewChange, details, onDetailsChange: handleDetailsChange, tours, onToursChange: handleToursChange }}
+            display={{ theme, onThemeChange: setTheme, viewMode, onViewModeChange: setViewMode, azureReportView, onAzureReportViewChange: setAzureReportView, details, onDetailsChange: setDetails, tours, onToursChange: setTours }}
             emergency={{
                 tenantLabel: tenantName ?? (emergency.tenantId ? emergency.tenantId.slice(0, 8) : null),
                 accounts: emergency.accounts,

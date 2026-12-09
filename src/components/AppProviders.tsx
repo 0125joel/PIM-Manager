@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { AuthProvider } from "@/components/AuthProvider";
 import { AppShell } from "@/components/shell/AppShell";
 import { ProtectedRoute, StartupSpinner } from "@/components/ProtectedRoute";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { UnifiedPimProvider } from "@/contexts/UnifiedPimContext";
 import { ToastProvider } from "@/contexts/ToastContext";

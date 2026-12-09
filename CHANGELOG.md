@@ -2,6 +2,24 @@
 
 ---
 
+## v3.2.1 - 2026-12-09
+
+A small release: your display choices one click away, and a fix in Configure.
+
+### Added
+
+- **Quick settings.** The sliders icon in the top bar opens your display choices in one menu: Theme, Dashboard opens in, Details, Azure Report opens in and Tours. On a screen narrower than 1024 pixels, Quick settings is in the account menu.
+
+### Changed
+
+- **The theme moved to Quick settings.** It is no longer in the account menu. Settings > Display keeps it as well.
+
+### Fixed
+
+- **Configure sees your write grant straight away.** When you grant write access in Settings, Configure picks it up straight away. Before, Configure could still say the permission was missing.
+
+---
+
 ## v3.2.0 - 2026-11-27
 
 PIM Manager 3.2 adds Audit, on Entra and on Azure.

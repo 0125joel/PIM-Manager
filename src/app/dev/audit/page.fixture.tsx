@@ -3,7 +3,6 @@
 import { Suspense, useMemo, useState } from "react";
 import { notFound, useSearchParams } from "next/navigation";
 import { FIXTURES_ENABLED } from "@/config/fixtures";
-import { useTheme } from "@/components/ThemeProvider";
 import { ShellFrame, type ShellMenu } from "@/components/shell/ShellFrame";
 import { RefreshButtonView } from "@/components/ui/RefreshButton";
 import { DetailsToggle } from "@/components/ui/DetailsToggle";
@@ -109,12 +108,11 @@ const STATUS_OF_STATE: Record<string, AuditStatus> = {
 };
 
 function AuditFixture() {
-    const { theme, setTheme } = useTheme();
     const params = useSearchParams();
     const state = params.get("state") ?? "default";
     const [openMenu, setOpenMenu] = useState<ShellMenu>(() => {
         const menu = params.get("menu");
-        return menu === "top" || menu === "bottom" ? menu : null;
+        return menu === "top" || menu === "bottom" || menu === "quick-top" || menu === "quick-bottom" ? menu : null;
     });
     const workspaceState = WORKSPACE_STATES[state];
     const isWorkspace = workspaceState !== undefined && !workspaceState.fellBack;
@@ -159,8 +157,6 @@ function AuditFixture() {
                 user: { displayName: "Alex Wilber", userPrincipalName: "alexw@contoso.com", initials: "AW" },
                 tenantName: "Contoso",
                 tenantId: "3f2a91c4-7d1e-4b6a-9e0f-5c8d2a1b7e63",
-                theme,
-                onThemeChange: setTheme,
                 updateInfo: null,
                 appVersion: "v3.2.0",
                 hasUnseenWhatsNew: false,

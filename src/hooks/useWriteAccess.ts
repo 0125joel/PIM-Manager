@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMsal } from "@azure/msal-react";
 import { useUnifiedActions, useUnifiedData, useUnifiedLoading } from "@/contexts/UnifiedPimContext";
-import { WORKLOAD_SCOPES, WORKLOAD_WRITE_SCOPES, isWriteConsentGranted } from "@/hooks/useIncrementalConsent";
+import { WORKLOAD_SCOPES, WORKLOAD_WRITE_SCOPES, isWriteConsentGranted, setWriteConsentGranted } from "@/hooks/useIncrementalConsent";
 import {
     fetchAdministrativeUnitGroups,
     fetchMyActiveRoles,
@@ -39,6 +39,13 @@ export interface WriteAccessState {
  * and groups without reading again; `recheck()` reads again. Reads again by itself when PIM for Groups consent arrives.
  * An eligible PIM membership counts through the roles its group holds active in the loaded roles.
  */
+/** The write-consent flags are part of the key, so a check made before a write grant (or a revoke) is not taken over after it */
+function sharedKeyOf(homeAccountId: string | undefined, groupsConsented: boolean): string | null {
+    if (!homeAccountId) return null;
+    const writeGrants = `${isWriteConsentGranted("directoryRoles") ? 1 : 0}${isWriteConsentGranted("pimGroups") ? 1 : 0}`;
+    return `${homeAccountId}|${groupsConsented ? "groups" : "roles"}|w:${writeGrants}`;
+}
+
 /** The last check of this page load, shared by the pages that mount the hook (N-020) */
 let shared: { key: string; reads: WriteAccessReads; checkedAt: Date } | null = null;
 const SHARED_FOR_MS = 10 * 60_000;
@@ -61,9 +68,7 @@ export function useWriteAccess(): WriteAccessState {
     // Starts with the fast phase of Directory Roles, not after the policies (FIX-13, utils/accessCheckReadiness.ts)
     const coreDone = isAccessCheckReady({ phase: loading.workloads.directoryRoles?.phase, loadedRoles: roles.length });
 
-    const sharedKey = account?.homeAccountId ? `${account.homeAccountId}|${groupsConsented ? "groups" : "roles"}` : null;
-    const sharedKeyRef = useRef(sharedKey);
-    useEffect(() => { sharedKeyRef.current = sharedKey; }, [sharedKey]);
+    const sharedKey = sharedKeyOf(account?.homeAccountId, groupsConsented);
     // A check of the last minutes is taken over when another page mounts (N-020): Report and Dashboard only need it for
     // "Change in Configure"; Configure reads it again on Refresh, entering the review and before the first write
     const [recalled] = useState(() => (sharedKey ? recallCheck(sharedKey) : null));
@@ -95,6 +100,8 @@ export function useWriteAccess(): WriteAccessState {
             return "granted";
         } catch (e: unknown) {
             const result = classifyProbeError(e);
+            // A decisive "not granted" clears a stored grant, so an earlier grant in this browser does not count after a revoke
+            if (result === "notGranted") setWriteConsentGranted(workload, false);
             // A probe that could not decide falls back to the grant the app stored, as the settings page does
             return result === "unknown" && isWriteConsentGranted(workload) ? "granted" : result;
         }
@@ -102,6 +109,9 @@ export function useWriteAccess(): WriteAccessState {
 
     const read = useCallback(async (): Promise<WriteAccessReads | null> => {
         const id = ++runId.current;
+        // This read is the check for the current key: the effect does not start a second one for it (a grant on
+        // Configure reads again itself, and the flag it sets changes the key)
+        started.current = sharedKeyOf(account?.homeAccountId, groupsConsented);
         setStatus("checking");
         setError(null);
         try {
@@ -139,10 +149,13 @@ export function useWriteAccess(): WriteAccessState {
             // A newer read started meanwhile: its answer wins
             if (id !== runId.current) return next;
             const at = new Date();
+            // The probes may have cleared a flag: remember the check under the key as it is now
+            const key = sharedKeyOf(account?.homeAccountId, groupsConsented);
+            started.current = key;
             setReads(next);
             setCheckedAt(at);
             setStatus("ready");
-            if (sharedKeyRef.current) rememberCheck(sharedKeyRef.current, next, at);
+            if (key) rememberCheck(key, next, at);
             return next;
         } catch (e: unknown) {
             Logger.error("WriteAccess", "Could not check the admin's roles", e);
@@ -152,7 +165,7 @@ export function useWriteAccess(): WriteAccessState {
             }
             return null;
         }
-    }, [getGraphClient, groupsConsented, probe]);
+    }, [getGraphClient, groupsConsented, probe, account]);
 
     useEffect(() => {
         const key = sharedKey;

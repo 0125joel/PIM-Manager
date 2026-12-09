@@ -1,7 +1,7 @@
 import type { PermissionRow, PermissionRowId } from "@/hooks/useWorkloadPermissions";
 import type { FoundUser } from "@/hooks/useUserSearch";
 import type { EmergencyAccount } from "@/utils/emergencyAccounts";
-import type { ThemeChoice } from "@/components/shell/AccountMenu";
+import type { ThemeChoice } from "@/hooks/useDisplayPreferences";
 import type { ViewModePreference } from "@/utils/viewModePreference";
 import type { AzureReportViewPreference } from "@/utils/azureReportViewPreference";
 import type { DetailsPreference } from "@/utils/detailsPreference";

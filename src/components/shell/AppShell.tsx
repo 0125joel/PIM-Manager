@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useMsal } from "@azure/msal-react";
 import { HelpPanel, type HelpView } from "@/components/shell/HelpPanel";
 import { requestTourChoice } from "@/hooks/useOnboarding";
-import { useTheme } from "@/components/ThemeProvider";
 import { useUnifiedActions } from "@/contexts/UnifiedPimContext";
 import { useLoadingSnapshot } from "@/hooks/useLoadingSnapshot";
 import { useSignOut } from "@/hooks/useSignOut";
@@ -21,14 +20,13 @@ import { DemoBanner } from "./DemoBanner";
 import { useDemoMode } from "@/contexts/DemoModeContext";
 
 /**
- * Container of the app shell: reads MSAL, the loading state and the theme, owns the account menu and the help panel in the
+ * Container of the app shell: reads MSAL and the loading state, owns the account menu and the help panel in the
  * dock, and renders `ShellFrame`. Visitors who are not signed in, the landing page and the MSAL redirect bridge get no shell.
  */
 export function AppShell({ children }: { children: ReactNode }) {
     const pathname = usePathname();
     const router = useRouter();
     const { accounts } = useMsal();
-    const { theme, setTheme } = useTheme();
     const { refreshAllWorkloads } = useUnifiedActions();
     const snapshot = useLoadingSnapshot();
     // Same flags the pages use to disable their own Refresh buttons
@@ -75,8 +73,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                     user,
                     tenantName,
                     tenantId: account.tenantId,
-                    theme,
-                    onThemeChange: setTheme,
                     updateInfo,
                     appVersion: whatsNew.version,
                     hasUnseenWhatsNew: whatsNew.hasUnseen,

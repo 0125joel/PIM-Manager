@@ -83,7 +83,7 @@ Reusable building blocks used across pages.
 | `LoadingStatus.tsx`, `SyncStatus.tsx`, `GlobalProgressBar.tsx` | Background loading: the status sentence next to Refresh, "synced ... ago", and one progress line across the workloads |
 | `DataWarningBanner.tsx` | Warning with a retry when the policies of some roles could not be read |
 | `OnboardingTour.tsx`, `OnboardingWrapper.tsx`, `TourChoiceDialog.tsx`, `DemoTourDialog.tsx` | The tours: the dialog itself, when a tour starts, the choice of tour, and the question in the demo |
-| `ErrorBoundary.tsx`, `ThemeProvider.tsx` | Fallback screen on a render error, and dark or light theme |
+| `ErrorBoundary.tsx` | Fallback screen on a render error |
 
 Components that belong to one page live next to that page, in `app/<page>/components/` (for example the Configure modes in `app/configure/components/`).
 
@@ -205,6 +205,7 @@ Global state management with React Context API.
 | `DemoModeContext.tsx` | **Demo**: Tells components they run in the live demo, so actions that write to a tenant are disabled |
 | `ViewModeContext.tsx` | **UI Preferences**: Manages Basic/Advanced view mode toggle with localStorage persistence |
 | `ToastContext.tsx` | **Notifications**: Toast notification system (success/error/info, auto-dismiss 3s) |
+| `ThemeContext.tsx` | **Theme**: Light, dark or system theme, stored in localStorage |
 
 **Key Context Relationships:**
 - `UnifiedPimContext` orchestrates multiple workloads

@@ -3,7 +3,6 @@
 import { useMemo } from "react";
 import { notFound, useSearchParams } from "next/navigation";
 import { FIXTURES_ENABLED } from "@/config/fixtures";
-import { useTheme } from "@/components/ThemeProvider";
 import { ShellFrame } from "@/components/shell/ShellFrame";
 import { RefreshButtonView } from "@/components/ui/RefreshButton";
 import { DetailsToggle } from "@/components/ui/DetailsToggle";
@@ -155,7 +154,6 @@ function workspaceFor(state: string): AzureWorkspaceInfo | null {
 }
 
 export function AzureAuditFixture() {
-    const { theme, setTheme } = useTheme();
     const params = useSearchParams();
     const state = params.get("state") ?? "default";
     // The workspace states offer a year, as a chosen workspace does; the others 90 days
@@ -237,8 +235,6 @@ export function AzureAuditFixture() {
                 user: { displayName: "Alex Wilber", userPrincipalName: "alexw@contoso.com", initials: "AW" },
                 tenantName: "Contoso",
                 tenantId: "3f2a91c4-7d1e-4b6a-9e0f-5c8d2a1b7e63",
-                theme,
-                onThemeChange: setTheme,
                 updateInfo: null,
                 appVersion: "v3.2.0",
                 hasUnseenWhatsNew: false,

@@ -4,13 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { Menu, MenuDivider, MenuItem } from "@/components/ui/Menu";
-import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { EnvironmentSwitcher } from "./EnvironmentSwitcher";
 import { isNavActive } from "@/utils/shellNavigation";
 import { DOCUMENTATION_URL } from "@/config/constants";
 import type { UpdateInfo } from "@/hooks/useUpdateCheck";
-
-export type ThemeChoice = "light" | "dark" | "system";
 
 export interface ShellUser {
     displayName: string;
@@ -23,8 +20,6 @@ export interface AccountMenuContent {
     user: ShellUser;
     tenantName: string | null;
     tenantId: string;
-    theme: ThemeChoice;
-    onThemeChange: (theme: ThemeChoice) => void;
     updateInfo: UpdateInfo | null;
     appVersion: string | undefined;
     hasUnseenWhatsNew: boolean;
@@ -41,16 +36,12 @@ interface AccountMenuProps extends AccountMenuContent {
     isOpen: boolean;
     onClose: () => void;
     anchorRef: RefObject<HTMLElement | null>;
+    /** Opens Quick settings; the item shows below 1024, where the top bar has no Quick settings button */
+    onOpenQuickSettings?: () => void;
 }
 
-const THEME_OPTIONS = [
-    { value: "light" as const, label: "Light" },
-    { value: "dark" as const, label: "Dark" },
-    { value: "system" as const, label: "System" },
-];
-
 /** The account menu of spec 3.3: a 320 wide menu under the account button, a bottom sheet below 640. */
-export function AccountMenu({ currentPath, isOpen, onClose, anchorRef, user, tenantName, tenantId, theme, onThemeChange, updateInfo, appVersion, hasUnseenWhatsNew, onOpenWhatsNew, onOpenHelp, onSignOut, signOutLabel = "Sign out" }: AccountMenuProps) {
+export function AccountMenu({ currentPath, isOpen, onClose, anchorRef, user, tenantName, tenantId, updateInfo, appVersion, hasUnseenWhatsNew, onOpenWhatsNew, onOpenHelp, onSignOut, onOpenQuickSettings, signOutLabel = "Sign out" }: AccountMenuProps) {
     const pathname = usePathname();
     const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
     const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -115,13 +106,15 @@ export function AccountMenu({ currentPath, isOpen, onClose, anchorRef, user, ten
                 <EnvironmentSwitcher variant="menu" currentPath={currentPath} onChoose={select(() => undefined)} />
             </div>
 
-            <div className="px-1 pb-1 pt-3">
-                <p className="px-2 pb-1.5 text-xs text-muted">Theme</p>
-                <SegmentedControl variant="menu" ariaLabel="Theme" options={THEME_OPTIONS} value={theme} onChange={onThemeChange} />
-            </div>
-
             <MenuDivider />
+            <div data-visual-section="account-menu-items">
             <MenuItem label="Settings" href="/settings" isCurrent={isNavActive(pathname, "/settings")} onSelect={select(() => undefined)} />
+            {/* Below 1024 the top bar's Quick settings button is not there, so the menu carries it */}
+            {onOpenQuickSettings && (
+                <div className="lg:hidden">
+                    <MenuItem label="Quick settings" onSelect={select(onOpenQuickSettings)} />
+                </div>
+            )}
             {/* Below 640 the top bar's Help button is not there, so the menu carries it (spec 3.2) */}
             <div className="sm:hidden">
                 <MenuItem label="Help" onSelect={select(onOpenHelp)} />
@@ -155,6 +148,8 @@ export function AccountMenu({ currentPath, isOpen, onClose, anchorRef, user, ten
                     }
                 />
             )}
+
+            </div>
 
             <MenuDivider />
             <MenuItem label={signOutLabel} onSelect={select(onSignOut)} />

@@ -3,7 +3,6 @@
 import { Suspense, useMemo, useState } from "react";
 import { notFound, useSearchParams } from "next/navigation";
 import { FIXTURES_ENABLED } from "@/config/fixtures";
-import { useTheme } from "@/components/ThemeProvider";
 import { ShellFrame, type ShellMenu } from "@/components/shell/ShellFrame";
 import { RefreshButtonView } from "@/components/ui/RefreshButton";
 import { SyncStatusView } from "@/components/SyncStatus";
@@ -24,7 +23,6 @@ import { REPORT_EMERGENCY_IDS, REPORT_EXTENSIONS, buildReportGroups, buildReport
  * Query parameters: `view` = basic (default) | advanced, `state` = default | loading | settings-failed (3 roles whose settings failed, the notices under the head), `f` = the dashboard filter of the URL, `details` = on (default) | off.
  */
 function DashboardFixture() {
-    const { theme, setTheme } = useTheme();
     const params = useSearchParams();
     const [openMenu, setOpenMenu] = useState<ShellMenu>(null);
     const isAdvanced = params.get("view") === "advanced";
@@ -51,8 +49,6 @@ function DashboardFixture() {
                 user: { displayName: "Alex Wilber", userPrincipalName: "alexw@contoso.com", initials: "AW" },
                 tenantName: "Contoso",
                 tenantId: "3f2a91c4-7d1e-4b6a-9e0f-5c8d2a1b7e63",
-                theme,
-                onThemeChange: setTheme,
                 updateInfo: null,
                 appVersion: "v3.2.0",
                 hasUnseenWhatsNew: false,
